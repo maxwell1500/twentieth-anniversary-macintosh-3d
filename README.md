@@ -1,8 +1,13 @@
 # Twentieth Anniversary Macintosh (1997) — 1:1 3D-Printable Replica
 
+> [!IMPORTANT]
+> **Replica Project Only — Not Replacement Parts for Original TAM Hardware**
+>
+> This repository is a **from-scratch 1:1 visual replica and modern-hardware enclosure project** modeled from published exterior dimensions and reference photography. Because Apple never released official CAD files or internal chassis drawings for the Twentieth Anniversary Macintosh, **these parts will NOT fit, clip onto, or serve as drop-in replacements for an original 1997 TAM, its Bose base unit, or its ADB keyboard.** If you are restoring a genuine vintage TAM, please do not print parts from this repo expecting OEM mechanical compatibility.
+
 A dimensionally faithful **1:1 scale** 3D model and **Bambu Lab P2S (`256 × 256 × 256 mm`, 0.4 mm nozzle)** printable enclosure kit for the **Apple Twentieth Anniversary Macintosh (TAM, 1997)**—built procedurally in Python for Blender 4.3.
 
-Includes both **clean 1:1 visual master `.blend` files** and **separate functional, hollowed, ready-to-slice `.3mf` / `.stl` kits**:
+The goal of this project is to build a full-size, authentic-looking TAM desk setup using modern off-the-shelf components (a 12.1" LCD or tablet, a modern mini PC / Raspberry Pi / Mac mini, a Logitech MX Mechanical Mini keyboard, a small USB touchpad, and an optional DIY mini subwoofer).
 
 | Main TAM Unit | ADB Keyboard + Trackpad | Bose Acoustimass Subwoofer |
 |---|---|---|
@@ -12,21 +17,31 @@ Includes both **clean 1:1 visual master `.blend` files** and **separate function
 
 ## Ready-to-Slice Bambu Studio `.3mf` Kits
 
-All parts are verified **watertight** and sized `<= 256 × 256 × 256 mm` for a Bambu Lab P2S build plate:
+All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 256 × 256 mm` on a Bambu Lab P2S build plate. When opening in Bambu Studio, choose **Import geometry only** to preserve your printer and filament presets.
 
-1. **[`TAM_Main_Unit_P2S.3mf`](TAM_Main_Unit_P2S.3mf)** (`stl/main/` — 21 parts)
-   - **1:1 Dimensions:** `419 W × 438 H × 260 D mm` (standing on horseshoe stand), `246 × 184 mm` (12.1" 4:3) screen opening.
-   - **Hollowed 4-quadrant curved shell** with an open universal electronics cavity (`~226 × 285 × 55 mm`—fits a Raspberry Pi 5, N100 mini PC, or Mac mini M4), open 12.1" screen bay, open rear access window, open rear-bottom I/O cable bay, internal speaker wire channels to two `55 mm` speaker pockets, and a `50 mm` rear fan exhaust.
-   - **Removable 2-piece scooped screen bezel**, **4 snap-in speaker grille panels** (printable mesh or real acoustic cloth wrap frames), **3-piece lower front face** split along the real TAM vertical seams, **2-piece removable rear cover**, and a **3-piece flat-printing horseshoe stand**.
+### 1. Main TAM Unit + Horseshoe Stand — [`TAM_Main_Unit_P2S.3mf`](TAM_Main_Unit_P2S.3mf) (`stl/main/` — 21 parts)
+- **1:1 Exterior Dimensions:** `419 W × 438 H × 260 D mm` (standing on horseshoe stand), `246 × 184 mm` (12.1" 4:3) screen bezel opening.
+- **Hollowed 4-Quadrant Curved Shell (`01a`–`01d`):**
+  - Large open universal electronics cavity (`~226 W × 285 H × 55 mm D`) behind the screen—fits a **Raspberry Pi 5**, **Intel N100 mini PC**, or **Mac mini M4** plus an LCD driver board.
+  - Open `252 × 190 mm` front screen bay behind the removable bezel.
+  - Open `216 × 248 mm` rear access window + `180 × 28 mm` open rear-bottom I/O cable pass-through channel.
+  - Internal wire channels connecting the center cavity to two `55 mm` speaker pockets and a `50 mm` rear fan exhaust.
+- **Removable 2-Piece Scooped Screen Bezel (`02a`–`02b`) + Top Trim (`02c`–`02d`):** Detaches cleanly so you can install or swap a 12.1" display or tablet later.
+- **Separate 4-Piece Snap-In Speaker Grilles (`03a`–`03d`):** Designed to work either as **3D-printed acoustic mesh grilles** (print with `0` top/bottom shell layers and `35%` honeycomb infill in Bambu Studio) **or** as rigid frames to wrap real speaker grille cloth around before snapping into the front wings.
+- **3-Piece Lower Front Face (`04a`–`04c`):** Split strictly along the real TAM vertical parting seams (Left controls, crowned CD-ROM door + header, Right controls) so there are no artificial seams on the lower front.
+- **2-Piece Removable Rear Cover (`05a`–`05b`) & 3-Piece Flat-Printing Horseshoe Stand (`06a`–`06c`):** The horseshoe stand prints flat on the bed for maximum layer-line strength and plugs into the bottom corners of the reclined shell.
 
-2. **[`TAM_Keyboard_MX_Mech_Mini_P2S.3mf`](TAM_Keyboard_MX_Mech_Mini_P2S.3mf)** (`stl/keyboard/` — 9 parts)
-   - **Drop-in TAM shell for Logitech MX Mechanical Mini** (`312.6 × 131.55 mm`), split into 2 interlocking halves with alignment dowels, rear USB-C/power switch access slot, and underside cable channel.
-   - **3-piece palm rest** with an intact drop-in center cradle for the plug-and-play **Perixx PERIPAD-501 II** (`86 × 75 × 11 mm` USB touchpad) plus an optional all-leather-style blank filler pad.
-   - **AMS 2-color `1u` test keycap** (`Kailh Choc V2 / MX +` stem) with bottom-left italic legend inlay so you can dial in stem fit in 5 minutes before printing a full keycap set.
+### 2. Keyboard Shell (MX Mechanical Mini + Trackpad) — [`TAM_Keyboard_MX_Mech_Mini_P2S.3mf`](TAM_Keyboard_MX_Mech_Mini_P2S.3mf) (`stl/keyboard/` — 9 parts)
+- **Drop-In Cradle (`01`–`02`):** Sized for a **Logitech MX Mechanical Mini** (`312.6 × 131.55 mm`), split into interlocking left/right halves with alignment dowels, rear USB-C/power switch access slot, and an underside cable tunnel for the trackpad USB cord.
+- **3-Piece Palm Rest & Trackpad Dock (`03`–`06`):** Two pillowed leather-style palm-rest wings flanking a removable center cradle sized for an intact plug-and-play **Perixx PERIPAD-501 II** (`86 × 75 × 11 mm` USB touchpad), plus an optional all-leather-style blank filler pad (`06_Trackpad_Blank_Filler.stl`).
+- **AMS Test Keycap (`08a` + `08b`):** Includes a `1u` sculpted low-profile TAM keycap with a Kailh Choc V2 / MX `+` cross stem and flush 2-color italic `A` legend inlay so you can run a 5-minute fit test on your AMS before printing a full keycap set.
 
-3. **[`TAM_Bose_Subwoofer_P2S.3mf`](TAM_Bose_Subwoofer_P2S.3mf)** (`stl/subwoofer/` — 9 parts)
-   - **Functional down-firing acoustic subwoofer enclosure** at `98%` scale (`206.8 W × 292.0 D × 264.6 H mm`) so every outer ring prints diagonally on a `256 × 256 mm` bed as a **seamless, airtight 1-piece shell** (`7 mm` rigid walls, `~6.3 L` upper chamber).
-   - Includes **interchangeable internal speaker baffles** (`5.25"` for Tang Band W5-1138SMF / Dayton 5.25", and `4"` for Dayton TCP115-4) and **interchangeable rear plates** (passive binding posts or active mini sub amp cutout).
+### 3. Functional Bose Acoustimass Subwoofer — [`TAM_Bose_Subwoofer_P2S.3mf`](TAM_Bose_Subwoofer_P2S.3mf) (`stl/subwoofer/` — 9 parts)
+- **Seamless 1-Piece Acoustic Shell:** Scaled to `98.0%` (`206.8 W × 292.0 D × 264.6 H mm`) so every outer ring prints diagonally on a `256 × 256 mm` bed as a **single airtight piece** with `7 mm` rigid walls (`~6.3 L` net sealed upper chamber) and zero vertical seams.
+- **Interchangeable Internal Baffles (`05a` / `05b`):**
+  - `05a_Baffle_5_25in.stl` — `122 mm` cutout, `138 mm` BCD (e.g., **Tang Band W5-1138SMF** or Dayton Audio 5.25" mini-sub).
+  - `05b_Baffle_4in.stl` — `95 mm` cutout, `110 mm` BCD (e.g., **Dayton Audio TCP115-4** or Tang Band 4" mini-sub).
+- **Interchangeable Rear Plates (`06a` / `06b`):** Choose between dual passive binding-post terminals or an active mini sub-amp plate (DC barrel jack + 3.5 mm/RCA input + volume knob for a compact TPA3116D2 sub amp).
 
 ---
 
@@ -38,10 +53,25 @@ All parts are verified **watertight** and sized `<= 256 × 256 × 256 mm` for a 
 
 ---
 
+## Recommended Print Settings & Hardware (Bambu P2S, 0.4 mm Nozzle)
+
+- **Main TAM Unit & Horseshoe Stand:**
+  - `0.20 mm` layer height, `3–4` wall loops, `15–20%` gyroid infill (use `4–5` wall loops and `30%+` infill on the **Horseshoe Stand** parts for rigidity).
+  - **Speaker grilles (`03a`–`03d`):** Either print solid with fuzzy skin, print with `0` top/bottom layers + `35%` honeycomb infill for plastic acoustic mesh, or wrap thin gray speaker cloth around the frames.
+- **Keyboard Shell & AMS Test Keycap:**
+  - Shell & palm rests: `0.20 mm` layer height, `3` wall loops, `15%` gyroid infill.
+  - Test keycap (`08a` + `08b`): `0.12–0.16 mm` layer height with **Arachne** wall generator for crisp legend edges and accurate `+` stem fit.
+  - Fasteners: `4× M3×5` heat-set inserts + `4× M3×10` screws to lock the palm wings to the front of the tray.
+- **Functional Subwoofer:**
+  - `0.20 mm` layer height, **`4–5` wall loops**, **`25–30%` gyroid infill** (PLA+ or PETG) to prevent cabinet resonance/buzzing.
+  - Fasteners & sealing: `20× M4×6` brass heat-set inserts + `20× M4×12–16` screws (base, baffle, collar), `4× M3×5` inserts + `4× M3×8` screws (rear plate), thin `1–2 mm` foam gasket tape on the baffle/collar flanges, and polyfill stuffing inside the upper chamber.
+
+---
+
 ## Repository Contents
 
-### Master 1:1 Visual Models (Untouched Reference Geometry)
-- `tam_main.py` / `tam_main.blend` — 1:1 Main TAM unit + continuous horseshoe stand (`419 × 438 × 260 mm`)
+### Master 1:1 Visual Models (Reference Geometry)
+- `tam_main.py` / `tam_main.blend` — 1:1 Main TAM unit + horseshoe stand (`419 × 438 × 260 mm`)
 - `tam_keyboard.py` / `tam_keyboard.blend` — 1:1 TAM ADB keyboard (`293 × 207 × 25 mm`, 76 sculpted keys, dual-line italic legends, custom 3D Apple/⌘/arrow glyphs)
 - `tam_subwoofer.py` / `tam_subwoofer.blend` — 1:1 Bose Acoustimass base unit (`211 × 298 × 270 mm`)
 
@@ -54,12 +84,15 @@ All parts are verified **watertight** and sized `<= 256 × 256 × 256 mm` for a 
 
 ## Regenerating from Source (Blender 4.3+)
 
+Every `.blend`, `.stl`, and `.3mf` file in this repository is generated parametrically from its Python script, making it easy to adjust tolerances, screen cutouts, or hardware pockets:
+
 ```bash
+# Master 1:1 visual models + renders
 blender --background --python tam_main.py
 blender --background --python tam_keyboard.py
 blender --background --python tam_subwoofer.py
 
-# Functional P2S printable kits + STLs + .3mf
+# Functional Bambu P2S printable kits + STLs + .3mf
 blender --background --python tam_main_printable.py
 blender --background --python tam_keyboard_printable.py
 blender --background --python tam_subwoofer_printable.py
@@ -67,4 +100,7 @@ blender --background --python tam_subwoofer_printable.py
 
 ---
 
-*Disclaimer: This is an independent, non-commercial fan/preservation replica project. Apple, Macintosh, Bose, Logitech, and Perixx are trademarks of their respective owners.*
+## Status & Disclaimer
+
+- **Work in Progress:** All meshes have been verified in Blender for 1:1 proportions, Bambu P2S bed fit, and manifold integrity, and test prints / tolerance tuning are ongoing.
+- **Disclaimer:** This is an independent, non-commercial fan replica project. It is not affiliated with or endorsed by Apple Inc., Bose Corporation, Logitech, or Perixx, and is not intended to produce replacement parts for vintage Apple hardware.
