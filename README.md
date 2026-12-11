@@ -5,9 +5,9 @@
 >
 > This repository is a **from-scratch 1:1 visual replica and modern-hardware enclosure project** modeled from published exterior dimensions and reference photography. Because Apple never released official CAD files or internal chassis drawings for the Twentieth Anniversary Macintosh, **these parts will NOT fit, clip onto, or serve as drop-in replacements for an original 1997 TAM, its Bose base unit, or its ADB keyboard.** If you are restoring a genuine vintage TAM, please do not print parts from this repo expecting OEM mechanical compatibility.
 
-A dimensionally faithful **1:1 scale** 3D model and **Bambu Lab P2S (`256 × 256 × 256 mm`, 0.4 mm nozzle)** printable enclosure kit for the **Apple Twentieth Anniversary Macintosh (TAM, 1997)**—built procedurally in Python for Blender 4.3.
+A dimensionally faithful **1:1 scale** 3D model and **Bambu Lab P2S (`256 × 256 × 256 mm`, 0.4 mm nozzle)** printable `.3mf` / `.stl` enclosure kit for the **Apple Twentieth Anniversary Macintosh (TAM / "Spartacus", 1997)**—built procedurally in Python for Blender 4.3.
 
-The goal of this project is to build a full-size, authentic-looking TAM desk setup using modern off-the-shelf components (a 12.1" LCD or tablet, a modern mini PC / Raspberry Pi / Mac mini, a Logitech MX Mechanical Mini keyboard, a small USB touchpad, and an optional DIY mini subwoofer).
+The goal of this project is to build a full-size, authentic-looking Apple TAM sleeper/replica desk setup using modern off-the-shelf components (a 12.1" LCD or tablet, a Raspberry Pi / N100 mini PC / Mac mini, a Logitech MX Mechanical Mini keyboard, a compact USB touchpad, and an optional DIY mini subwoofer).
 
 | Main TAM Unit | ADB Keyboard + Trackpad | Bose Acoustimass Subwoofer |
 |---|---|---|
