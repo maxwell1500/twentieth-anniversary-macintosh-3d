@@ -1,0 +1,21 @@
+# Reference photos, manuals, and copyrighted source material
+references/
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Earlier scratch blockout & iteration previews
+tam_blockout.py
+tam_blockout.blend
+old_preview_*.png
+preview_*.png
+v2_preview_*.png
+v3_preview_*.png
+v4_preview_*.png
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
