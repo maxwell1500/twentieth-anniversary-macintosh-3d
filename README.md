@@ -43,10 +43,11 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
   - `05b_Baffle_4in.stl` — `95 mm` cutout, `110 mm` BCD (e.g., **Dayton Audio TCP115-4** or Tang Band 4" mini-sub).
 - **Interchangeable Rear Plates (`06a` / `06b`):** Choose between dual passive binding-post terminals or an active mini sub-amp plate (DC barrel jack + 3.5 mm/RCA input + volume knob for a compact TPA3116D2 sub amp).
 
-### 4. Zero-Bezel iPad 9th Gen Holder (`82.6%` Scale) — [`TAM_iPad_9thGen_P2S.3mf`](TAM_iPad_9thGen_P2S.3mf) (`stl/ipad_9thgen/` — 9 parts)
+### 4. Zero-Bezel iPad 9th Gen Holder (`82.6%` Scale) — Multi-Color ([`TAM_iPad_9thGen_MultiColor_P2S.3mf`](TAM_iPad_9thGen_MultiColor_P2S.3mf), 15 parts) & Simple ([`TAM_iPad_9thGen_P2S.3mf`](TAM_iPad_9thGen_P2S.3mf), 9 parts)
 - **Zero visible tablet bezel:** Calibrated specifically for an **iPad 9th Gen (10.2" 4:3)** in landscape (`250.6 × 174.1 × 7.5 mm` body, `207.3 × 155.5 mm` lit area). The `203.2 × 152.0 mm` scooped bezel opening overlaps the lit display by `~2 mm` per side so **none of the iPad's bezel shows** (`346 W × 362 H mm` standing).
+- **Color-separated Multi-Color kit (`stl/ipad_9thgen_multicolor/` — 15 parts, recommended):** Print each TAM material in its own matching filament and glue/screw together — **Champagne** 4-quadrant shell & 2-piece rear cover, **1-piece seamless Gunmetal** scooped screen bezel (`228.7 × 173.7 mm`, zero center seam!), **4 Cool Slate Gray** full-height speaker grilles (with 39 acoustic port holes per side), **Matte Charcoal** 9-button drop-in plate, **Metallic Silver** 2-piece horseshoe stand, and **Apple logo**. (A simpler 9-part single-body version is also kept in `stl/ipad_9thgen/`.)
 - **Acoustically tuned dual-wing waveguides & real front speaker ports:** Routes BOTH iPad 9th Gen speakers forward out **39 front acoustic port holes per TAM speaker wing** (`~593 mm²` open mouth area per side) — the upper speaker feeds a direct expanding acoustic horn into the right wing (`~35 cm³` plenum), while the lower speaker feeds a large-bore flared crossover waveguide (`~240–275 mm²`) beneath the screen into the matching left wing plenum. All internal ceilings use 45° peaked roofs for 100% support-free printing.
-- **Zero-foam mechanical acoustic seal:** Tightened `7.75 mm` pocket clamp, contour-matched interlocking tongue-and-groove labyrinth glue collars around both vertical duct seams at `Z = 151.6 mm`, a left-side self-centering bias wedge that seats the iPad flush against the right speaker intakes, and molded right-side acoustic back-dam ribs on the 2-piece rear cover (`4× M3` screws) — plus an isolated right-side 90° Lightning cable chase and 2-piece flat-printing horseshoe stand.
+- **Zero-foam mechanical acoustic seal:** Tightened `7.75 mm` pocket clamp, contour-matched interlocking tongue-and-groove labyrinth glue collars around both vertical duct seams at `Z = 151.6 mm`, a left-side self-centering bias wedge that seats the iPad flush against the right speaker intakes, and molded right-side acoustic back-dam ribs on the 2-piece rear cover (`4× M3` screws) — plus an isolated right-side 90° Lightning cable chase.
 
 ### 5. 1-Piece Zero-Bezel iPad mini 2 Holder (`63.0%` Scale) — [`TAM_iPad_Mini2_OnePiece_P2S.3mf`](TAM_iPad_Mini2_OnePiece_P2S.3mf) (`stl/ipad_mini2/` — 4 parts)
 - **Prints in ONE seamless piece on a Bambu P2S:** At `63.0%` scale (`264 W × 254.5 H mm` body), the **entire TAM body** prints diagonally (`26°`) as a single seamless piece (`245.7 × 132.9 × 254.5 mm`), and the **entire horseshoe stand** (`255.5 × 166.0 mm`) prints flat in one piece!
@@ -60,9 +61,13 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
 |---|---|---|
 | ![Main Exploded](main_print_exploded.png) | ![KB Exploded](kb_print_exploded.png) | ![Sub Exploded](sub_print_exploded.png) |
 
-| iPad 9th Gen Holder (`82.6%`) | Tuned Dual-Wing Acoustic Waveguides | iPad mini 2 1-Piece Holder (`63.0%`) |
+| iPad 9th Gen Multi-Color Front | iPad 9th Gen Multi-Color Exploded | Tuned Dual-Wing Acoustic Waveguides |
 |---|---|---|
-| ![iPad 9th Gen Rear](ipad_9thgen_rear_exploded.png) | ![iPad 9th Gen Acoustics](ipad_9thgen_acoustics.png) | ![iPad mini 2 Rear](ipad_mini2_rear_exploded.png) |
+| ![iPad 9th Gen Multi-Color Front](ipad_9thgen_multicolor_front.png) | ![iPad 9th Gen Multi-Color Exploded](ipad_9thgen_multicolor_exploded.png) | ![iPad 9th Gen Acoustics](ipad_9thgen_acoustics.png) |
+
+| iPad 9th Gen Rear Loading | iPad mini 2 1-Piece Holder (`63.0%`) |
+|---|---|
+| ![iPad 9th Gen Rear](ipad_9thgen_rear_exploded.png) | ![iPad mini 2 Rear](ipad_mini2_rear_exploded.png) |
 
 ---
 
@@ -92,6 +97,7 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
 - `tam_main_printable.py` / `tam_main_printable.blend` / `TAM_Main_Unit_P2S.3mf` / `stl/main/`
 - `tam_keyboard_printable.py` / `tam_keyboard_printable.blend` / `TAM_Keyboard_MX_Mech_Mini_P2S.3mf` / `stl/keyboard/`
 - `tam_subwoofer_printable.py` / `tam_subwoofer_printable.blend` / `export_subwoofer_3mf.py` / `TAM_Bose_Subwoofer_P2S.3mf` / `stl/subwoofer/`
+- `tam_ipad_9thgen_multipart.py` / `tam_ipad_9thgen_multicolor.blend` / `TAM_iPad_9thGen_MultiColor_P2S.3mf` / `stl/ipad_9thgen_multicolor/`
 - `tam_ipad_9thgen.py` / `tam_ipad_9thgen.blend` / `TAM_iPad_9thGen_P2S.3mf` / `stl/ipad_9thgen/`
 - `tam_ipad_mini2.py` / `tam_ipad_mini2.blend` / `TAM_iPad_Mini2_OnePiece_P2S.3mf` / `stl/ipad_mini2/`
 
