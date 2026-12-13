@@ -43,6 +43,15 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
   - `05b_Baffle_4in.stl` — `95 mm` cutout, `110 mm` BCD (e.g., **Dayton Audio TCP115-4** or Tang Band 4" mini-sub).
 - **Interchangeable Rear Plates (`06a` / `06b`):** Choose between dual passive binding-post terminals or an active mini sub-amp plate (DC barrel jack + 3.5 mm/RCA input + volume knob for a compact TPA3116D2 sub amp).
 
+### 4. Zero-Bezel iPad 9th Gen Holder (`82.6%` Scale) — [`TAM_iPad_9thGen_P2S.3mf`](TAM_iPad_9thGen_P2S.3mf) (`stl/ipad_9thgen/` — 9 parts)
+- **Zero visible tablet bezel:** Calibrated specifically for an **iPad 9th Gen (10.2" 4:3)** in landscape (`250.6 × 174.1 × 7.5 mm` body, `207.3 × 155.5 mm` lit area). The `203.2 × 152.0 mm` scooped bezel opening overlaps the lit display by `~2 mm` per side so **none of the iPad's bezel shows** (`346 W × 362 H mm` standing).
+- **Hidden horizontal split:** The 4 body quadrants split horizontally right along the real lower-panel / bezel seam (`Z = 151 mm`) so neither the screen bezel, iPad pocket, nor CD door has a horizontal split across it.
+- **Rear-loading pocket & cable routing:** Precision `252.0 × 175.5 × 9.0 mm` rear pocket with a right-side 90° Lightning cable channel routing down to the rear-bottom exit, a 2-piece curved rear retaining cover (`4× M3` screws + internal spacer pads), and a 2-piece flat-printing horseshoe stand.
+
+### 5. 1-Piece Zero-Bezel iPad mini 2 Holder (`63.0%` Scale) — [`TAM_iPad_Mini2_OnePiece_P2S.3mf`](TAM_iPad_Mini2_OnePiece_P2S.3mf) (`stl/ipad_mini2/` — 4 parts)
+- **Prints in ONE seamless piece on a Bambu P2S:** At `63.0%` scale (`264 W × 254.5 H mm` body), the **entire TAM body** prints diagonally (`26°`) as a single seamless piece (`245.7 × 132.9 × 254.5 mm`), and the **entire horseshoe stand** (`255.5 × 166.0 mm`) prints flat in one piece!
+- **Zero visible tablet bezel:** Calibrated for an **iPad mini 2 (7.9" 4:3)** (`200.0 × 134.7 × 7.5 mm` body, `160.2 × 120.1 mm` lit area) behind a `155.0 × 115.9 mm` scooped opening, with a rear-loading pocket, internal 90° Lightning cable channel, and 1-piece curved rear retaining cover (`4× M3` screws).
+
 ---
 
 ## Exploded Assembly Views
@@ -50,6 +59,10 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
 | Main Unit (21 parts) | Keyboard (MX Mechanical Mini) | Functional Subwoofer (9 parts) |
 |---|---|---|
 | ![Main Exploded](main_print_exploded.png) | ![KB Exploded](kb_print_exploded.png) | ![Sub Exploded](sub_print_exploded.png) |
+
+| iPad 9th Gen Holder (`82.6%`) | iPad mini 2 1-Piece Holder (`63.0%`) |
+|---|---|
+| ![iPad 9th Gen Rear](ipad_9thgen_rear_exploded.png) | ![iPad mini 2 Rear](ipad_mini2_rear_exploded.png) |
 
 ---
 
@@ -79,6 +92,8 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
 - `tam_main_printable.py` / `tam_main_printable.blend` / `TAM_Main_Unit_P2S.3mf` / `stl/main/`
 - `tam_keyboard_printable.py` / `tam_keyboard_printable.blend` / `TAM_Keyboard_MX_Mech_Mini_P2S.3mf` / `stl/keyboard/`
 - `tam_subwoofer_printable.py` / `tam_subwoofer_printable.blend` / `export_subwoofer_3mf.py` / `TAM_Bose_Subwoofer_P2S.3mf` / `stl/subwoofer/`
+- `tam_ipad_9thgen.py` / `tam_ipad_9thgen.blend` / `TAM_iPad_9thGen_P2S.3mf` / `stl/ipad_9thgen/`
+- `tam_ipad_mini2.py` / `tam_ipad_mini2.blend` / `TAM_iPad_Mini2_OnePiece_P2S.3mf` / `stl/ipad_mini2/`
 
 ---
 
