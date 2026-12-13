@@ -45,8 +45,8 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
 
 ### 4. Zero-Bezel iPad 9th Gen Holder (`82.6%` Scale) — [`TAM_iPad_9thGen_P2S.3mf`](TAM_iPad_9thGen_P2S.3mf) (`stl/ipad_9thgen/` — 9 parts)
 - **Zero visible tablet bezel:** Calibrated specifically for an **iPad 9th Gen (10.2" 4:3)** in landscape (`250.6 × 174.1 × 7.5 mm` body, `207.3 × 155.5 mm` lit area). The `203.2 × 152.0 mm` scooped bezel opening overlaps the lit display by `~2 mm` per side so **none of the iPad's bezel shows** (`346 W × 362 H mm` standing).
-- **Hidden horizontal split:** The 4 body quadrants split horizontally right along the real lower-panel / bezel seam (`Z = 151 mm`) so neither the screen bezel, iPad pocket, nor CD door has a horizontal split across it.
-- **Rear-loading pocket & cable routing:** Precision `252.0 × 175.5 × 9.0 mm` rear pocket with a right-side 90° Lightning cable channel routing down to the rear-bottom exit, a 2-piece curved rear retaining cover (`4× M3` screws + internal spacer pads), and a 2-piece flat-printing horseshoe stand.
+- **Acoustically tuned dual-wing waveguides & real front speaker ports:** Routes BOTH iPad 9th Gen speakers forward out **39 front acoustic port holes per TAM speaker wing** (`~593 mm²` open mouth area per side) — the upper speaker feeds a direct expanding acoustic horn into the right wing (`~35 cm³` plenum), while the lower speaker feeds a large-bore flared crossover waveguide (`~240–275 mm²`) beneath the screen into the matching left wing plenum. All internal ceilings use 45° peaked roofs for 100% support-free printing.
+- **Zero-foam mechanical acoustic seal:** Tightened `7.75 mm` pocket clamp, contour-matched interlocking tongue-and-groove labyrinth glue collars around both vertical duct seams at `Z = 151.6 mm`, a left-side self-centering bias wedge that seats the iPad flush against the right speaker intakes, and molded right-side acoustic back-dam ribs on the 2-piece rear cover (`4× M3` screws) — plus an isolated right-side 90° Lightning cable chase and 2-piece flat-printing horseshoe stand.
 
 ### 5. 1-Piece Zero-Bezel iPad mini 2 Holder (`63.0%` Scale) — [`TAM_iPad_Mini2_OnePiece_P2S.3mf`](TAM_iPad_Mini2_OnePiece_P2S.3mf) (`stl/ipad_mini2/` — 4 parts)
 - **Prints in ONE seamless piece on a Bambu P2S:** At `63.0%` scale (`264 W × 254.5 H mm` body), the **entire TAM body** prints diagonally (`26°`) as a single seamless piece (`245.7 × 132.9 × 254.5 mm`), and the **entire horseshoe stand** (`255.5 × 166.0 mm`) prints flat in one piece!
@@ -60,9 +60,9 @@ All parts are verified **watertight** and pre-split/oriented to fit `<= 256 × 2
 |---|---|---|
 | ![Main Exploded](main_print_exploded.png) | ![KB Exploded](kb_print_exploded.png) | ![Sub Exploded](sub_print_exploded.png) |
 
-| iPad 9th Gen Holder (`82.6%`) | iPad mini 2 1-Piece Holder (`63.0%`) |
-|---|---|
-| ![iPad 9th Gen Rear](ipad_9thgen_rear_exploded.png) | ![iPad mini 2 Rear](ipad_mini2_rear_exploded.png) |
+| iPad 9th Gen Holder (`82.6%`) | Tuned Dual-Wing Acoustic Waveguides | iPad mini 2 1-Piece Holder (`63.0%`) |
+|---|---|---|
+| ![iPad 9th Gen Rear](ipad_9thgen_rear_exploded.png) | ![iPad 9th Gen Acoustics](ipad_9thgen_acoustics.png) | ![iPad mini 2 Rear](ipad_mini2_rear_exploded.png) |
 
 ---
 

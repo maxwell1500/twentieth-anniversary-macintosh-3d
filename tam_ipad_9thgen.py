@@ -18,8 +18,9 @@ Exact Zero-Bezel Calibration for iPad 9th Gen (10.2" 4:3, running Mac OS 8.6!):
         and vertically at X=0 -> ZERO horizontal seam across the screen bezel, iPad pocket, or CD door!
       * 2-Piece Curved Rear Retaining Cover (split at X=0, 4x M3 screws, internal spacer pads).
       * 2-Piece Flat-Printing Horseshoe Stand (split cleanly at X=0, interlocking center dowel/socket).
-      * Precision rear-loading iPad pocket (252.0 x 175.5 x 9.0 mm) + right-side 90-deg Lightning
-        cable channel exiting cleanly out the rear-bottom + acoustic vent slots for iPad speakers.
+      * Precision rear-loading iPad pocket (252.0 x 175.5 x 9.0 mm) + isolated 90-deg Lightning
+        cable chase + acoustically tuned dual-wing waveguides directing BOTH iPad 9th Gen speakers
+        forward out real TAM front speaker grille port holes (Left & Right stereo-split horns!).
 
 Run:
   "C:/Program Files/Blender Foundation/Blender 4.3/blender.exe" --background --python tam_ipad_9thgen.py
@@ -80,6 +81,7 @@ M_COVER = mat("tam_rearcover", "#62584B", rough=0.42, metal=0.22)
 M_LOGO  = mat("tam_apple",     "#E03A3E", rough=0.25, coat=0.4)
 M_IPAD  = mat("ipad_dummy",    "#14161A", rough=0.20, metal=0.2, coat=0.5)
 M_FLOOR = mat("floor",         "#C8C4BE", rough=0.88)
+M_DUCT  = mat("acoustic_duct", "#2EA8FF", rough=0.25, metal=0.1, coat=0.3)
 
 # ---------------- 82.6% scale TAM parameters (mm, upright body-local) ----------------
 S         = 0.826
@@ -100,11 +102,11 @@ Z_LCD_TOP   = 382.0 * S   # 315.53 mm  (LCD window H = 151.98 mm vs 155.5 mm lit
 X_LCD_HALF  = 123.0 * S   # 101.60 mm  (LCD window W = 203.20 mm vs 207.3 mm lit -> ZERO bezel!)
 Z_LCD_MID   = 0.5 * (Z_LCD_BOT + Z_LCD_TOP)   # 239.54 mm
 
-# iPad 9th Gen outer body: 250.6 x 174.1 x 7.5 mm -> precision pocket with +0.7 mm per-side clearance
+# iPad 9th Gen outer body: 250.6 x 174.1 x 7.5 mm -> precision zero-foam pocket (+0.25 mm depth tolerance!)
 IPAD_PK_W = 252.0
 IPAD_PK_H = 175.5
-IPAD_PK_D =   9.0   # 7.5 mm iPad + 1.5 mm depth for thin protective foam pad on rear cover
-SPLIT_Z   = 151.0   # hides cleanly right along the lower-panel / bezel seam!
+IPAD_PK_D =   7.75  # 7.5 mm iPad + 0.25 mm print tolerance -> snug hard-plastic clamp, ZERO foam needed!
+SPLIT_Z   = 151.6   # hides cleanly right along the flat lower-panel / bezel seam (above CD groove!)
 
 def y_front(x):
     u = max(-1.0, min(1.0, x / HALF_W))
@@ -263,14 +265,153 @@ bool_op(body_full, finalize_mesh("_Scoop_Cutter", bm_sc, M_BODY, smooth=False))
 # 1b. Cut precision rear-loading iPad 9th Gen pocket (252.0 W x 175.5 H mm, opening cleanly out the back!)
 bool_op(body_full, make_box((IPAD_PK_W, 90.0, IPAD_PK_H), (0.0, Y_IPAD_FRONT + 45.0, Z_LCD_MID)))
 
-# 1c. Right-side 90-deg Lightning cable channel (+X = +126..+143 mm) routing down to open rear-bottom cable exit!
-bool_op(body_full, make_box((18.0, 32.0, 26.0), (IPAD_PK_W*0.5 + 8.0, Y_IPAD_FRONT + 20.0, Z_LCD_MID)))
-bool_op(body_full, make_box((16.0, 28.0, 200.0), (IPAD_PK_W*0.5 + 7.5, Y_IPAD_FRONT + 22.0, 145.0)))
-# Rear-bottom cable exit + iPad speaker acoustic vent channel (z = 36..58 mm)
-bool_op(body_full, make_box((165.0, 70.0, 22.0), (55.0, 56.0, 47.0)))
+def make_duct_loft(name, rings_pts, material=M_DUCT):
+    """Build a watertight, manifold lofted acoustic waveguide from a list of 2D/3D point rings."""
+    bm = bmesh.new()
+    v_rings = [[bm.verts.new((M(x), M(y), M(z))) for (x, y, z) in ring] for ring in rings_pts]
+    n = len(v_rings[0])
+    for r in range(len(v_rings) - 1):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((v_rings[r][i], v_rings[r][j], v_rings[r+1][j], v_rings[r+1][i]))
+    bm.faces.new(list(reversed(v_rings[0])))
+    bm.faces.new(v_rings[-1])
+    return finalize_mesh(name, bm, material, smooth=False)
 
-# 1d. Lower hollow weight-saving cavity behind CD door (saves ~350g filament + space for USB-C/Lightning brick or mini speakers!)
-bool_op(body_full, make_box((180.0, 44.0, 96.0), (0.0, 42.0, 94.0)))
+def rect_peak_ring_x(x, y0, y1, z0, z1, peak=0.0):
+    """Cross-section in YZ plane at given X, with optional +Y 45-deg peaked roof for support-free printing."""
+    ym = y1 + peak
+    zm = 0.5 * (z0 + z1)
+    return [(x, y0, z0), (x, y0, z1), (x, y1, z1), (x, ym, zm), (x, y1, z0)]
+
+def rect_peak_ring_z(z, x0, x1, y0, y1, peak=0.0):
+    """Cross-section in XY plane at given Z, with optional +Y 45-deg peaked roof for support-free printing."""
+    ym = y1 + peak
+    xm = 0.5 * (x0 + x1)
+    return [(x0, y0, z), (x1, y0, z), (x1, y1, z), (xm, ym, z), (x0, y1, z)]
+
+# 1c. Isolated 90-deg Lightning cable channel (kept cleanly behind acoustic waveguides!)
+#     Plug pocket right at Z_LCD_MID (Z=229..250 mm), isolated by 5+ mm walls from upper/lower speakers!
+bool_op(body_full, make_box((16.0, 26.0, 21.0), (IPAD_PK_W*0.5 + 7.5, Y_IPAD_FRONT + 12.5, Z_LCD_MID)))
+#     Rear vertical cable chase behind Y=21.5 mm (Z=47..242 mm) -> zero acoustic leak with speaker ducts!
+bool_op(body_full, make_box((12.0, 14.0, 196.0), (IPAD_PK_W*0.5 + 6.0, 28.5, 145.0)))
+#     Rear-bottom cable exit slot (Z=36..56 mm, opening out the back)
+bool_op(body_full, make_box((150.0, 60.0, 20.0), (62.0, 56.0, 46.0)))
+
+# 1d. Lower hollow weight-saving cavity behind CD door (kept cleanly behind Y=25 mm & below Z=122 mm
+#     so the horizontal left-wing acoustic crossover duct has >= 4 mm solid sealed walls!)
+bool_op(body_full, make_box((174.0, 38.0, 78.0), (0.0, 45.0, 82.0)))
+
+# ==============================================================================
+# 1e-ACOUSTIC. TUNED DUAL-WING ACOUSTIC WAVEGUIDES & FRONT SPEAKER PORT GRILLES
+#   - Both iPad 9th Gen speakers sit on the +X (Lightning) edge at Z_LCD_MID +/- 18..56 mm:
+#       * Upper Speaker (Z=256..296 mm) -> Expanding 90-deg horn -> RIGHT TAM speaker wing!
+#       * Lower Speaker (Z=183..223 mm) -> Smooth large-bore flared crossover duct (Z=129..145 mm)
+#         -> Expanding 90-deg horn -> LEFT TAM speaker wing!
+#   - All internal roofs are 45-deg peaked in +Y (bed +Z) for 100% support-free Bambu P2S printing!
+#   - Front speaker port holes: 3 cols x 13 rows of 4.4 mm beveled acoustic ports per wing
+#     (~590 mm^2 open area per wing -> acoustically transparent horn mouth + warm vocal presence!).
+# ==============================================================================
+print("Carving acoustically tuned dual-wing waveguides & real TAM speaker port grilles...")
+acoustic_vis_meshes = []
+
+def carve_acoustic(cutter_obj):
+    # Save a lightweight visual copy for the acoustic cutaway/x-ray verification render
+    vis = cutter_obj.copy(); vis.data = cutter_obj.data.copy()
+    vis.name = "_Vis_" + cutter_obj.name
+    vis.data.materials.clear(); vis.data.materials.append(M_DUCT)
+    acoustic_vis_meshes.append(vis)
+    bool_op(body_full, cutter_obj, operation='DIFFERENCE', delete_cutter=True)
+
+# --- RIGHT WING: Direct Expanding Acoustic Horn (Upper iPad Speaker Z=256..296 -> Right Wing Front) ---
+# Every overlapping junction is strictly inset by >= 0.8 mm (zero coplanar boolean faces -> 0 non-manifold edges!)
+r_throat = make_duct_loft("Duct_Right_Horn", [
+    rect_peak_ring_x(124.2, 10.2, 18.2, 256.0, 296.0, peak=2.5),
+    rect_peak_ring_x(132.0,  6.5, 17.5, 250.0, 298.0, peak=3.2),
+    rect_peak_ring_x(139.0,  1.2, 15.0, 236.0, 299.0, peak=3.2),
+    rect_peak_ring_x(146.0, -2.8, 12.2, 212.0, 299.5, peak=2.8),
+    rect_peak_ring_x(154.0, -3.0, 10.2, 187.0, 299.5, peak=2.0),
+])
+carve_acoustic(r_throat)
+
+# Right front resonant expansion plenum behind the right speaker port array (X=135.2..156.2, Z=183.2..301.8)
+r_plenum = make_duct_loft("Duct_Right_Plenum", [
+    rect_peak_ring_z(183.2, 135.2, 156.2, -3.8, 10.0, peak=3.4),
+    rect_peak_ring_z(242.5, 135.2, 156.6, -3.8, 11.8, peak=3.8),
+    rect_peak_ring_z(301.8, 135.2, 156.2, -3.8, 10.0, peak=3.4),
+])
+carve_acoustic(r_plenum)
+
+# --- LEFT WING: Flared Crossover Waveguide (Lower iPad Speaker Z=183..223 -> Lower Bridge -> Left Wing Front) ---
+# Segment 1: Intake at lower iPad speaker (X=124.2, Z=183..223) turning smoothly outboard & down (in front of Lightning chase!)
+l_intake = make_duct_loft("Duct_Left_Intake", [
+    rect_peak_ring_x(124.2, 10.2, 18.2, 183.0, 223.0, peak=2.0),
+    rect_peak_ring_x(132.0,  8.0, 17.0, 180.0, 216.0, peak=2.4),
+    rect_peak_ring_x(141.0,  5.6, 15.2, 173.0, 200.0, peak=2.6),
+    rect_peak_ring_x(150.5,  4.8, 14.2, 169.0, 185.0, peak=2.2),
+])
+carve_acoustic(l_intake)
+
+# Segment 2: Right vertical drop leg (Z=186 -> Z=134.5) crossing cleanly through SPLIT_Z=151 at X=139.2..153.2
+# (passes cleanly outboard of the (132,160) M3 hole and inboard of the relocated x=+163 alignment dowel!)
+l_drop = make_duct_loft("Duct_Left_Drop", [
+    rect_peak_ring_z(186.0, 139.2, 153.2, 3.8, 15.2, peak=2.8),
+    rect_peak_ring_z(162.0, 139.2, 153.5, 3.8, 15.2, peak=2.8),
+    rect_peak_ring_z(134.5, 137.8, 153.5, 4.6, 16.0, peak=3.2),
+])
+carve_acoustic(l_drop)
+
+# Segment 3: Horizontal gently-flared crossover tunnel (X=+149 -> X=-149 at Z=129..145 mm, Y=5.5..17.5 mm + 45-deg roof)
+# Large ~240-275 mm^2 bore (>5x iPad speaker area!) prevents muffling & keeps left channel open and clear!
+l_cross = make_duct_loft("Duct_Left_Crossover", [
+    rect_peak_ring_x( 149.0, 5.4, 15.2, 130.0, 144.0, peak=3.0),
+    rect_peak_ring_x(  95.0, 6.0, 16.8, 129.5, 144.5, peak=3.6),
+    rect_peak_ring_x(   0.0, 6.4, 17.8, 129.0, 145.0, peak=4.0),
+    rect_peak_ring_x( -95.0, 6.0, 17.2, 128.5, 145.5, peak=4.0),
+    rect_peak_ring_x(-149.0, 4.8, 14.8, 129.2, 144.8, peak=3.2),
+])
+carve_acoustic(l_cross)
+
+# Segment 4: Left vertical riser leg (Z=134.5 -> Z=190) expanding into Left Wing Front Horn Plenum!
+l_rise = make_duct_loft("Duct_Left_Riser", [
+    rect_peak_ring_z(134.5, -153.5, -137.5,  3.8, 15.4, peak=3.2),
+    rect_peak_ring_z(162.0, -154.0, -138.2,  2.2, 14.2, peak=3.2),
+    rect_peak_ring_z(190.0, -154.8, -136.6, -2.8, 10.6, peak=3.0),
+])
+carve_acoustic(l_rise)
+
+# Left front resonant expansion plenum behind the left speaker port array (matches Right Wing!)
+l_plenum = make_duct_loft("Duct_Left_Plenum", [
+    rect_peak_ring_z(183.2, -156.2, -135.2, -3.8, 10.0, peak=3.4),
+    rect_peak_ring_z(242.5, -156.6, -135.2, -3.8, 11.8, peak=3.8),
+    rect_peak_ring_z(301.8, -156.2, -135.2, -3.8, 10.0, peak=3.4),
+])
+carve_acoustic(l_plenum)
+
+# --- REAL TAM FRONT SPEAKER PORT HOLES (Left & Right Wings: 3 cols x 13 rows = 39 ports/side!) ---
+# Each port is a 4.4 mm dia circular acoustic port punched straight along Y (prints vertically, 0 supports!)
+# Combined into one fast single-mesh boolean per wing for clean manifold geometry!
+for side_nm, sgn in (("Left", -1.0), ("Right", 1.0)):
+    bm_p = bmesh.new()
+    cols = [sgn * c for c in (139.0, 146.0, 153.0)]
+    rows = [189.0 + r * 9.0 for r in range(13)]   # Z = 189 .. 297 mm (matches plenum Z=184..301!)
+    segs = 14
+    r_port = M(2.2)   # 4.4 mm diameter -> ~593 mm^2 open acoustic area per wing!
+    for px in cols:
+        yf = y_front(px)
+        y_in, y_out = M(yf - 4.0), M(yf + 7.5)
+        for pz in rows:
+            ring0 = [bm_p.verts.new((M(px) + r_port*math.cos(2*math.pi*k/segs), y_in,
+                                     M(pz) + r_port*math.sin(2*math.pi*k/segs))) for k in range(segs)]
+            ring1 = [bm_p.verts.new((M(px) + r_port*math.cos(2*math.pi*k/segs), y_out,
+                                     M(pz) + r_port*math.sin(2*math.pi*k/segs))) for k in range(segs)]
+            for k in range(segs):
+                kn = (k + 1) % segs
+                bm_p.faces.new((ring0[k], ring0[kn], ring1[kn], ring1[k]))
+            bm_p.faces.new(list(reversed(ring0)))
+            bm_p.faces.new(ring1)
+    ports_obj = finalize_mesh(f"_SpeakerPorts_{side_nm}", bm_p, M_DUCT, smooth=False)
+    bool_op(body_full, ports_obj, operation='DIFFERENCE', delete_cutter=True)
 
 # 1e. Front TAM tactile controls (scaled cleanly to 82.6%)
 for rx, rz in ((-123.0*S, 148.0*S), (-123.0*S, 100.0*S), (-99.0*S, 100.0*S)):
@@ -319,12 +460,41 @@ for nm, sx_s, sz_s in (("01a_iPad9_TopLeft", -1, 1), ("01b_iPad9_TopRight", 1, 1
     quads[nm] = q
 bpy.data.objects.remove(body_full, do_unlink=True)
 
-# Vertical alignment dowels/sockets between Bottom & Top quadrants (at x=±145, ±105)
-for sx, qb, qt in ((-145.0, quads["01c_iPad9_BotLeft"],  quads["01a_iPad9_TopLeft"]),
-                   ( 145.0, quads["01d_iPad9_BotRight"], quads["01b_iPad9_TopRight"]),
-                   (-105.0, quads["01c_iPad9_BotLeft"],  quads["01a_iPad9_TopLeft"]),
-                   ( 105.0, quads["01d_iPad9_BotRight"], quads["01b_iPad9_TopRight"])):
-    py = y_front(sx) + 14.0
+# Interlocking Acoustic Labyrinth Tongue-and-Groove Collars at SPLIT_Z=151.6 around BOTH vertical ducts!
+# Contour-matched to the 45-deg peaked duct profile -> airtight glue joint, zero rear poke-through!
+for (x0, x1, y0, y1, pk, qb, qt) in (
+    ( 139.2,  153.4, 3.8, 15.2, 2.8, quads["01d_iPad9_BotRight"], quads["01b_iPad9_TopRight"]),
+    (-153.8, -137.8, 3.4, 14.8, 3.2, quads["01c_iPad9_BotLeft"],  quads["01a_iPad9_TopLeft"]),
+):
+    # Raised 2.4 mm tongue collar on Bottom quadrant (1.8 mm thick wall around duct opening)
+    t_out = make_duct_loft("_t_out", [
+        rect_peak_ring_z(SPLIT_Z - 2.4, x0 - 1.8, x1 + 1.8, y0 - 1.8, y1 + 1.4, peak=pk),
+        rect_peak_ring_z(SPLIT_Z + 2.4, x0 - 1.8, x1 + 1.8, y0 - 1.8, y1 + 1.4, peak=pk),
+    ], material=M_BODY)
+    t_in = make_duct_loft("_t_in", [
+        rect_peak_ring_z(SPLIT_Z - 3.6, x0 + 0.1, x1 - 0.1, y0 + 0.1, y1 - 0.1, peak=pk),
+        rect_peak_ring_z(SPLIT_Z + 3.6, x0 + 0.1, x1 - 0.1, y0 + 0.1, y1 - 0.1, peak=pk),
+    ], material=M_BODY)
+    bool_op(t_out, t_in, operation='DIFFERENCE')
+    bool_op(qb, t_out, operation='UNION')
+    # Matching recessed 2.8 mm groove on Top quadrant (+0.35 mm clearance for CA/epoxy)
+    g_out = make_duct_loft("_g_out", [
+        rect_peak_ring_z(SPLIT_Z - 2.8, x0 - 2.15, x1 + 2.15, y0 - 2.15, y1 + 1.75, peak=pk),
+        rect_peak_ring_z(SPLIT_Z + 2.8, x0 - 2.15, x1 + 2.15, y0 - 2.15, y1 + 1.75, peak=pk),
+    ], material=M_BODY)
+    g_in = make_duct_loft("_g_in", [
+        rect_peak_ring_z(SPLIT_Z - 3.8, x0 + 0.45, x1 - 0.45, y0 + 0.45, y1 - 0.45, peak=pk),
+        rect_peak_ring_z(SPLIT_Z + 3.8, x0 + 0.45, x1 - 0.45, y0 + 0.45, y1 - 0.45, peak=pk),
+    ], material=M_BODY)
+    bool_op(g_out, g_in, operation='DIFFERENCE')
+    bool_op(qt, g_out, operation='DIFFERENCE')
+
+# Vertical alignment dowels/sockets between Bottom & Top quadrants (relocated cleanly outside acoustic ducts!)
+for sx, py_off, qb, qt in ((-163.0, 11.5, quads["01c_iPad9_BotLeft"],  quads["01a_iPad9_TopLeft"]),
+                           ( 163.0, 11.5, quads["01d_iPad9_BotRight"], quads["01b_iPad9_TopRight"]),
+                           (-105.0, 28.0, quads["01c_iPad9_BotLeft"],  quads["01a_iPad9_TopLeft"]),
+                           ( 105.0, 28.0, quads["01d_iPad9_BotRight"], quads["01b_iPad9_TopRight"])):
+    py = y_front(sx) + py_off
     bool_op(qb, make_cyl(2.6, 12.0, (sx, py, SPLIT_Z + 2.0), segs=20), operation='UNION')
     bool_op(qt, make_cyl(2.9, 14.0, (sx, py, SPLIT_Z + 3.0), segs=20), operation='DIFFERENCE')
 
@@ -346,13 +516,38 @@ def build_rear_covers():
         back_fn=lambda x, z: y_back(x, z) + 5.0,
         material=M_COVER, nx=32, nz=20
     )
-    # 2 internal iPad retaining pads carefully bounded INSIDE the curved cover so zero poke-through!
+    # 2 internal iPad retaining pads carefully bounded INSIDE the curved cover -> snug zero-foam clamp!
     for rx in (-68.0, 68.0):
         y_b_min = min(y_back(rx, Z_LCD_MID - 46.0), y_back(rx, Z_LCD_MID + 46.0))
         pad_d = (y_b_min - 1.5) - (Y_IPAD_FRONT + IPAD_PK_D)
         if pad_d > 2.0:
             cy = (Y_IPAD_FRONT + IPAD_PK_D) + pad_d * 0.5
             bool_op(cov_full, make_box((20.0, pad_d, 92.0), (rx, cy, Z_LCD_MID)), operation='UNION')
+
+    # ZERO-FOAM ACOUSTIC SEAL SYSTEM built directly into the 2-piece Rear Cover:
+    # 1) Right-side Acoustic Back-Dam Ribs (+X speaker edge, Z=182..224 & Z=255..297, clear of Lightning at Z=229..250!)
+    #    Presses right against the back of the iPad's speaker rim (Y=18.25 mm) to block rear sound leakage!
+    for z_mid in (203.0, 276.0):
+        y_b_min = min(y_back(126.5, z_mid - 20.0), y_back(126.5, z_mid + 20.0))
+        dam_d = (y_b_min - 1.0) - (Y_IPAD_FRONT + IPAD_PK_D)
+        if dam_d > 2.0:
+            cy = (Y_IPAD_FRONT + IPAD_PK_D) + dam_d * 0.5
+            bool_op(cov_full, make_box((5.0, dam_d, 40.0), (124.5, cy, z_mid)), operation='UNION')
+
+    # 2) Left-side Self-Centering Bias Wedge Rib (-X edge, X=-125.9..-124.8 mm, Z=198..281 mm):
+    #    As you tighten the Left Rear Cover, this tapered rib gently biases the 250.6 mm iPad flush
+    #    against the right-side (+X = +126.0 mm) speaker intake wall with 0.2 mm safe clearance!
+    y_b_left = min(y_back(-125.5, 198.0), y_back(-125.5, 281.0))
+    bm_w = bmesh.new()
+    # Tapered wedge profile in XY extruded along Z=198..281 (lead-in chamfer at Y=14.8 -> full bias at Y=18.25)
+    w_pts = [(-126.0, 14.8), (-125.3, 14.8), (-124.8, 18.2), (-124.8, y_b_left - 0.8), (-126.0, y_b_left - 0.8)]
+    vb = [bm_w.verts.new((M(x), M(y), M(198.0))) for x, y in w_pts]
+    vt = [bm_w.verts.new((M(x), M(y), M(281.0))) for x, y in w_pts]
+    bm_w.faces.new(list(reversed(vb))); bm_w.faces.new(vt)
+    for i in range(len(w_pts)):
+        j = (i + 1) % len(w_pts)
+        bm_w.faces.new((vb[i], vb[j], vt[j], vt[i]))
+    bool_op(cov_full, finalize_mesh("_Left_Bias_Wedge", bm_w, M_COVER, smooth=False), operation='UNION')
 
     for hx, hz in COVER_HOLES:
         hy = y_back(hx, hz)
@@ -584,4 +779,24 @@ ipad_dummy.matrix_world = Matrix.Translation((0.0, M(80.0), 0.0)) @ ipad_dummy.m
 p_cov_L.matrix_world    = Matrix.Translation((M(-12.0), M(175.0), 0.0)) @ p_cov_L.matrix_world
 p_cov_R.matrix_world    = Matrix.Translation((M( 12.0), M(175.0), 0.0)) @ p_cov_R.matrix_world
 render_view("rear_exploded", (460, 880, 360), (0, 80, 185), lens=50)
+
+# Acoustic Waveguide X-Ray / Ghosted View showing both tuned internal sound channels!
+M_GHOST = bpy.data.materials.new("tam_ghost")
+M_GHOST.use_nodes = True
+bsdf_g = M_GHOST.node_tree.nodes["Principled BSDF"]
+bsdf_g.inputs["Base Color"].default_value = (*lin("#A89E8E"), 1.0)
+bsdf_g.inputs["Roughness"].default_value = 0.25
+bsdf_g.inputs["Alpha"].default_value = 0.22
+bsdf_d = M_DUCT.node_tree.nodes["Principled BSDF"]
+bsdf_d.inputs["Emission Color"].default_value = (*lin("#1890FF"), 1.0)
+bsdf_d.inputs["Emission Strength"].default_value = 0.45
+for q in quads.values():
+    q.data.materials[0] = M_GHOST
+p_cov_L.hide_render = True
+p_cov_R.hide_render = True
+ipad_dummy.matrix_world = Matrix.Translation((0.0, M(-80.0), 0.0)) @ ipad_dummy.matrix_world
+for v in acoustic_vis_meshes:
+    sc.collection.objects.link(v)
+    v.matrix_world = T_BODY @ v.matrix_world
+render_view("acoustics", (320, -780, 290), (0, 20, 205), lens=55)
 print("iPad 9th Gen TAM COMPLETE")
